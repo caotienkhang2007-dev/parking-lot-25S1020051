@@ -7,7 +7,25 @@ bai_xe = []  # mỗi xe: {"bien_so": ..., "loai": ..., "gio_vao": ...}
 
 
 def gui_xe(bien_so, loai, gio_vao):
-    pass
+    if type(gio_vao) != int or gio_vao < 0 or gio_vao > 23:
+        return False
+    if len(bai_xe) >= SUC_CHUA:
+        return False
+
+    for xe in bai_xe:
+        if xe["bien_so"] == bien_so:
+            return False
+
+    if loai not in GIA_CO_BAN:
+        return False
+
+    bai_xe.append({
+        "bien_so": bien_so,
+        "loai": loai,
+        "gio_vao": gio_vao
+    })
+
+    return True
 
 
 def xem_bai_xe():
