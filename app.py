@@ -29,8 +29,11 @@ def gui_xe(bien_so, loai, gio_vao):
 
 
 def xem_bai_xe():
-    pass
-
+    for xe in bai_xe:
+        print("Biển số:", xe["bien_so"])
+        print("Loại xe:", xe["loai"])
+        print("Giờ vào:", xe["gio_vao"])
+    return SUC_CHUA - len(bai_xe)
 
 def lay_xe(bien_so, gio_ra):
     pass
